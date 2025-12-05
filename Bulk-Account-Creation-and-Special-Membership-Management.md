@@ -1,5 +1,3 @@
-# Bulk Account Creation and Special Membership Management
-
 This guide describes the process for creating user accounts in bulk and managing their special membership access.
 
 ## Overview
@@ -9,17 +7,15 @@ The account management process consists of two main operations:
 1. **Creating bulk user accounts** with randomly generated passwords
 2. **Managing special membership access** for existing users
 
+Both operations can be managed using custom [Django commands](https://docs.djangoproject.com/en/5.2/ref/django-admin/)
+
 ## Creating User Accounts in Bulk
 
-### Command: `createaccount`
-
-Creates new active user accounts with randomly generated passwords. **No email is sent to users.**
-
-### Usage
+The django command: `createaccount` creates new active user accounts with randomly generated passwords. **No email is sent to users.**
 
 **With Docker:**
 ```bash
-docker-compose exec <your_image_name> python manage.py createaccount email1@example.com email2@example.com email3@example.com
+docker compose exec <your_image_name> python manage.py createaccount email1@example.com email2@example.com email3@example.com
 ```
 
 **With Pipenv:**
@@ -30,21 +26,18 @@ ENV=test pipenv run ./manage.py createaccount email1@example.com email2@example.
 ### Options
 
 - `emails` (required): Space-separated list of email addresses
-- `--plan` (optional): Assign a specific plan to the users (defaults to `plan-basic`)
+- `--plan` (optional): Assign a specific plan to the users (defaults to `plan-basic` )
 
-### Available Plans
+**Available Plans**
 
 - `plan-basic` - Basic user plan (default)
 - `plan-educational` - Educational institution plan
 - `plan-researcher` - Researcher plan
-- `request-plan-educational` - Educational plan request status
-- `request-plan-researcher` - Researcher plan request status
-- `NoRedaction` - No redaction access
 
-### Example with Plan
+### Example
 
 ```bash
-docker-compose exec <your_image_name> python manage.py createaccount user1@university.edu user2@university.edu --plan plan-educational
+docker compose exec <your_image_name> python manage.py createaccount user1@university.edu user2@university.edu --plan plan-educational
 ```
 
 ### Account Creation Process
@@ -73,11 +66,7 @@ john        john@example.com     xY9k-2$pL4mN8qRt  local-jo-aB3c      new
 
 ## Managing Special Memberships
 
-### Command: `updatespecialmembership`
-
-Subscribe existing users to special membership datasets or clear their existing memberships.
-
-### Usage
+The command: `updatespecialmembership` subscribes existing users to special membership access or clear their existing memberships. Check the list from the admin website, under `Special Membership Access` section.
 
 **With Docker:**
 ```bash
@@ -98,7 +87,7 @@ ENV=test pipenv run ./manage.py updatespecialmembership email1@example.com email
 
 ### Common Operations
 
-#### Add Special Memberships to Users
+**Add Special Memberships to Users**
 
 Add membership IDs 1, 2, and 3 to specified users:
 
@@ -106,7 +95,7 @@ Add membership IDs 1, 2, and 3 to specified users:
 python manage.py updatespecialmembership user1@example.com user2@example.com --sm 1 2 3
 ```
 
-#### Replace All Special Memberships
+**Replace All Special Memberships**
 
 Replace existing memberships with new ones:
 
@@ -114,15 +103,15 @@ Replace existing memberships with new ones:
 python manage.py updatespecialmembership user1@example.com --sm 5 6 --replace
 ```
 
-#### Clear All Special Memberships
+**Clear All Special Memberships**
 
 Remove all special memberships from users:
 
 ```bash
-python manage.py addspecialmembership user1@example.com user2@example.com --replace
+python manage.py updatespecialmembership user1@example.com user2@example.com --replace
 ```
 
-#### Non-Interactive Mode
+**Non-Interactive Mode**
 
 Run without confirmation prompts (useful for scripts):
 
@@ -156,11 +145,8 @@ The command displays the user's bitmap representation, which encodes their acces
 - Validates special membership IDs exist
 - Individual user confirmations allow selective processing
 
----
 
 ## Workflow Example
-
-### Complete New User Setup
 
 1. **Create accounts:**
    ```bash
@@ -174,15 +160,6 @@ The command displays the user's bitmap representation, which encodes their acces
    python manage.py addspecialmembership student1@uni.edu student2@uni.edu --sm 10 15 20
    ```
 
-### Batch Updates
-
-For scripted/automated operations:
-
-```bash
-python manage.py addspecialmembership user1@example.com user2@example.com user3@example.com --sm 5 8 12 --noprompt --replace
-```
-
----
 
 ## Best Practices
 
