@@ -1,3 +1,7 @@
+## Discovery and Request Flow
+
+The journey begins at the content level, where an Access Info Label provides immediate visibility into the user's permissions across different technical scopes. When a user requires a higher tier of access, they are guided through a contextual modal that explains the current limitations and offers a direct path to a Request Form. By centralizing the request logic, users can apply either from a specific data item or via a global Membership Catalog. The form captures critical intent, requiring the user to provide a justification that is eventually passed to the data provider for review.
+
 ```mermaid
 graph TD
     %% Entry Point 1: Specific Content
@@ -45,6 +49,10 @@ graph TD
     style RequestForm fill:#fff7ed,stroke:#c2410c
 ```
 
+
+## Review, Auto-Grant, and Provisioning
+
+Once a request is submitted, the process moves into an asynchronous administrative phase. The system performs a background check to see if the user has already been vetted by a peer institution; if the "Auto-Grant" flag is active, access is provisioned instantly without human intervention. If manual review is required, partner administrators use a dedicated Partner Portal to evaluate the user reliability. This phase concludes with a definitive outcome: either a formal rejection and notification or the automated provisioning of permissions across all platforms, finalized by a confirmation email to the user.
 
 ```mermaid
 graph LR
