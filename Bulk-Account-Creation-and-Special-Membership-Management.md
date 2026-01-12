@@ -12,15 +12,15 @@ Both operations can be managed using custom [Django commands](https://docs.djang
 ## Creating User Accounts in Bulk
 
 The django command: `createaccount` creates new active user accounts with randomly generated passwords. **No email is sent to users.**
-
+Use `-it` as the command asks for input prompts.
 **With Docker:**
 ```bash
-docker compose exec <your_image_name> python manage.py createaccount email1@example.com email2@example.com email3@example.com
+docker compose exec -it <your_image_name> python manage.py createaccount email1@example.com email2@example.com email3@example.com --plan plan-basic
 ```
 
 **With Pipenv:**
 ```bash
-ENV=test pipenv run ./manage.py createaccount email1@example.com email2@example.com email3@example.com
+ENV=test pipenv run ./manage.py createaccount email1@example.com email2@example.com email3@example.com --plan plan-basic
 ```
 
 ### Options
@@ -37,7 +37,7 @@ ENV=test pipenv run ./manage.py createaccount email1@example.com email2@example.
 ### Example
 
 ```bash
-docker compose exec <your_image_name> python manage.py createaccount user1@university.edu user2@university.edu --plan plan-educational
+docker compose exec -it <your_image_name> python manage.py createaccount user1@university.edu user2@university.edu --plan plan-educational
 ```
 
 ### Account Creation Process
